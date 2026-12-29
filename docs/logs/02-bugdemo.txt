@@ -1,0 +1,25 @@
+$ g++ -O0 bugdemo.cpp -o prog && ./prog; echo $?
+size=3 index=5 value=0
+exit: 0
+
+$ g++ -O2 bugdemo.cpp -o prog && ./prog; echo $?
+size=3 index=5 value=0
+exit: 0
+
+$ g++ -O0 -D_GLIBCXX_ASSERTIONS bugdemo.cpp -o prog && ./prog; echo $?
+/usr/include/c++/13/bits/stl_vector.h:1147: std::vector<_Tp, _Alloc>::const_reference
+std::vector<_Tp, _Alloc>::operator[](size_type) const [...]:
+Assertion '__n < this->size()' failed.
+exit: 134
+
+$ g++ -O2 -fsanitize=address bugdemo.cpp -o prog && ./prog; echo $?
+=================================================================
+==16==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000024
+READ of size 4 at 0x502000000024 thread T0
+    #0 ... in main (/tmp/bug2/prog+0x1627)
+0x502000000024 is located 8 bytes after 12-byte region [0x502000000010,0x50200000001c)
+SUMMARY: AddressSanitizer: heap-buffer-overflow in main
+exit: 1
+
+Вывод: без проверок стандартной библиотеки и без санитайзера ошибка
+не обнаруживается — программа молча завершается с кодом 0.
