@@ -1,0 +1,17 @@
+$ docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest
+exit=0        # замечаний нет
+
+Намеренная ошибка: runs-on: ubuntu-lates вместо ubuntu-latest
+
+$ docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest
+.github/workflows/ci.yml:16:14: label "ubuntu-lates" is unknown.
+available labels are "ubuntu-latest", "ubuntu-24.04", ... [runner-label]
+   |
+16 |     runs-on: ubuntu-lates
+   |              ^~~~~~~~~~~~
+(то же сообщение для строк 25, 51, 61 — все четыре задания)
+exit=1
+
+После исправления:
+$ docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest
+exit=0
