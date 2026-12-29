@@ -65,6 +65,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Собрать образ
+        env:
+          # GHCR отклоняет attestations-манифест при публикации с GITHUB_TOKEN.
+          BUILDX_NO_DEFAULT_ATTESTATIONS: 1
         run: docker build -f services/indicators-api/Dockerfile -t indicators-api:ci services/indicators-api
       - name: Предел размера образа — 160 МБ
         run: |
