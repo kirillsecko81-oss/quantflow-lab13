@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" agent="quantflow-lab13" version="24.7.17">
+  <diagram id="ci-pipeline" name="Конвейер">
+    <mxGraphModel dx="1240" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="event" value="Событие запуска:&#10;push в main, pull_request, workflow_dispatch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="format" value="source-format: проверка формата исходных текстов (вариант ALFA)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="build" value="build-test: матрица 2 компилятора × 2 режима + модульные тесты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gate" value="model-gate: улучшение над базовым уровнем ≥ 4 %" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="image" value="image: сборка образа indicators-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="size" value="предел размера образа: не больше 160 МБ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="200" y="540" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="smoke" value="дымовой тест: /health и /v1/series/ALFA?count=100" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="200" y="640" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="publish" value="публикация образа с тегом sha-&lt;id изменения&gt; (только main)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="200" y="740" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="deploy" value="выкладка и наблюдение после выпуска" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="840" width="420" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="stop1" value="остановка: нарушение формата" style="text;html=1;align=left;verticalAlign=middle;fontColor=#c00000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="155" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="stop2" value="остановка: тесты не прошли" style="text;html=1;align=left;verticalAlign=middle;fontColor=#c00000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="255" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="stop3" value="остановка: модель хуже порога" style="text;html=1;align=left;verticalAlign=middle;fontColor=#c00000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="355" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="stop4" value="остановка: образ слишком большой" style="text;html=1;align=left;verticalAlign=middle;fontColor=#c00000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="555" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="stop5" value="остановка: сервис не отвечает" style="text;html=1;align=left;verticalAlign=middle;fontColor=#c00000;" vertex="1" parent="1">
+          <mxGeometry x="680" y="655" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="event" target="format">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="format" target="build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="build" target="gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gate" target="image">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="image" target="size">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="size" target="smoke">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="smoke" target="publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="publish" target="deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
