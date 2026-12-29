@@ -1,0 +1,11 @@
+# Образ для локального выполнения матрицы сборки: оба компилятора и cmake.
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      build-essential clang cmake make ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src

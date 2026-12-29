@@ -1,0 +1,33 @@
+$ bash matrix.sh quantflow-ci:local
+
+Первый прогон (проект до исправлений) — матрица нашла ошибку во всех ячейках:
+
+compiler mode     result   seconds  tests
+-------- ------   ------   -------  -----
+gcc      Debug    FAILED   4        see log
+gcc      Release  FAILED   4        see log
+clang    Debug    FAILED   4        see log
+clang    Release  FAILED   4        see log
+
+src/main.cpp:17:40: error: 'invalid_argument' is not a member of 'std'
+note: 'std::invalid_argument' is defined in header '<stdexcept>';
+      did you forget to '#include <stdexcept>'?
+
+Исправление: добавлен #include <stdexcept> в src/main.cpp.
+Второй прогон: компиляция прошла, но ctest остановил все ячейки —
+FAIL: ema seed equals sma (неверное ожидание в тесте).
+Исправление: тест сравнивает начальное значение EMA с quant::sma(up, 3).
+
+Итоговый прогон:
+
+image:   quantflow-ci:local
+project: /src
+
+compiler mode     result   seconds  tests
+-------- ------   ------   -------  -----
+gcc      Debug    ok       5        passed
+gcc      Release  ok       5        passed
+clang    Debug    ok       5        passed
+clang    Release  ok       6        passed
+
+matrix: all four cells passed
